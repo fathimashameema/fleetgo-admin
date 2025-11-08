@@ -6,24 +6,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class MyApp extends ConsumerWidget {
-  const MyApp({super.key});
+  const MyApp({super.key}); 
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final authCheckAsync = ref.watch(authCheckProvider);
+    final authCheckAsync = ref.watch(authCheckProvider);   
 
     return MaterialApp(
       theme: TAppTheme.lightTheme,
-      themeMode: ThemeMode.system,
-      darkTheme: TAppTheme.darkTheme,
-      debugShowCheckedModeBanner: false,
+      themeMode: ThemeMode.system, 
+      darkTheme: TAppTheme.darkTheme,  
+      debugShowCheckedModeBanner: false, 
       home: authCheckAsync.when(
         data: (isLoggedIn) {
           return isLoggedIn ? const HomeScreen() : const SignIn();
-        },
+        }, 
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, __) => const SignIn(),
-      ),
-    );
-  }
+      ), 
+    ); 
+  }  
 }
+  

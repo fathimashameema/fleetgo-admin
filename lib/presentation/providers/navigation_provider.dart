@@ -1,11 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-enum AppPage {
-  dashboard,
-  drivers,
-  rides,
-  wallet,
-}
+enum AppPage { dashboard, drivers, rides, wallet }
 
 final navigationProvider = StateProvider<AppPage>((ref) => AppPage.dashboard);
 
